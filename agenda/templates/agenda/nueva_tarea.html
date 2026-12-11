@@ -1,0 +1,179 @@
+{% extends 'agenda/base.html' %}
+
+{% block css %}
+<style>
+    .crear-card {
+        max-width: 850px;
+        margin: auto;
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+    }
+
+    .crear-header {
+        background: #0d1117;
+        padding: 30px;
+        border-bottom: 1px solid #30363d;
+    }
+
+    .crear-header h1 {
+        color: #f0f6fc;
+        margin-bottom: .5rem;
+    }
+
+    .crear-header p {
+        color: #8b949e;
+        margin: 0;
+    }
+
+    .crear-body {
+        padding: 30px;
+    }
+
+    /* Labels */
+
+    .crear-body label {
+        color: #c9d1d9;
+        font-weight: 600;
+        margin-bottom: .4rem;
+    }
+
+    /* Inputs de tu ModelForm */
+
+    .form-control {
+        background-color: #0d1117 !important;
+        border: 1px solid #30363d !important;
+        color: #f0f6fc !important;
+        border-radius: 12px !important;
+        padding: .8rem 1rem !important;
+        transition: all .25s ease;
+    }
+
+    .form-control:hover {
+        border-color: #58a6ff !important;
+    }
+
+    .form-control:focus {
+        background-color: #0d1117 !important;
+        color: #f0f6fc !important;
+        border-color: #58a6ff !important;
+        box-shadow: 0 0 0 .25rem rgba(88, 166, 255, .2) !important;
+    }
+
+    .form-control::placeholder {
+        color: #6e7681;
+    }
+
+    textarea.form-control {
+        min-height: 180px;
+        resize: vertical;
+    }
+
+    /* Fecha */
+
+    input[type="date"] {
+        color-scheme: dark;
+    }
+
+    /* Separación de campos */
+
+    .crear-body p {
+        margin-bottom: 1.5rem;
+    }
+
+    /* Footer */
+
+    .acciones {
+        margin-top: 35px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btn {
+        border-radius: 12px;
+        padding: .7rem 1.2rem;
+        font-weight: 600;
+    }
+
+    .btn-success {
+        background: linear-gradient(135deg,
+                #238636,
+                #2ea043);
+        border: none;
+    }
+
+    .btn-success:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(46, 160, 67, .3);
+    }
+
+    .btn-outline-secondary {
+        border-color: #484f58;
+        color: #c9d1d9;
+    }
+
+    .btn-outline-secondary:hover {
+        background: #30363d;
+        border-color: #30363d;
+        color: white;
+    }
+</style>
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container my-5">
+
+    <div class="crear-card">
+
+        <div class="crear-header">
+
+            <h1>
+                <i class="bi bi-journal-plus me-2 text-success"></i>
+                Nueva tarea
+            </h1>
+
+            <p>
+                Añade una nueva tarea a tu agenda.
+            </p>
+
+        </div>
+
+        <div class="crear-body">
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {{ formulario.as_p }}
+
+                <div class="acciones">
+
+                    <a href="{% url 'principal' %}" class="btn btn-outline-secondary">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit" class="btn btn-success">
+
+                        <i class="bi bi-plus-circle"></i>
+                        Crear tarea
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

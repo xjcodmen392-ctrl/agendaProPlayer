@@ -1,0 +1,238 @@
+{% extends 'agenda/base.html' %}
+
+{% block css %}
+<style>
+    .detalle-card {
+        max-width: 900px;
+        margin: auto;
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 0 30px rgba(0, 0, 0, .25);
+    }
+
+    .detalle-header {
+        background: #0d1117;
+        padding: 25px 30px;
+        border-bottom: 1px solid #30363d;
+    }
+
+    .detalle-header h1 {
+        color: #f0f6fc;
+        margin: 0;
+        font-size: 2rem;
+    }
+
+    .detalle-body {
+        padding: 30px;
+    }
+
+    .campo {
+        margin-bottom: 25px;
+    }
+
+    .campo-label {
+        display: block;
+        color: #8b949e;
+        font-size: .9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+    }
+
+    .campo-valor {
+        color: #f0f6fc;
+        font-size: 1.1rem;
+    }
+
+    .descripcion-box {
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        padding: 20px;
+        color: #c9d1d9;
+        line-height: 1.6;
+    }
+
+    .estado-badge {
+        font-size: .95rem;
+        padding: .65rem 1rem;
+        border-radius: 999px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .info-item {
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 14px;
+        padding: 20px;
+    }
+
+    .info-item i {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+    }
+
+    .btn-volver {
+        border-radius: 12px;
+    }
+</style>
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container my-5">
+
+    <div class="detalle-card">
+
+        <div class="detalle-header">
+
+            <h1>
+                <i class="bi bi-journal-check me-2"></i>
+                {{ tarea.nombre }}
+            </h1>
+
+        </div>
+
+        <div class="detalle-body">
+
+            <div class="info-grid mb-4">
+
+                <div class="info-item">
+
+                    <i class="bi bi-calendar-event text-info"></i>
+
+                    <div class="campo-label">
+                        Fecha límite
+                    </div>
+
+                    <div class="campo-valor">
+                        {{ tarea.fecha_plazo }}
+                    </div>
+
+                </div>
+
+                <div class="info-item">
+
+                    {% if tarea.dias_restantes > 10 %}
+                    <i class="bi bi-check-circle-fill text-success"></i>
+                    {% elif tarea.dias_restantes >= 6 %}
+                    <i class="bi bi-clock-fill text-warning"></i>
+                    {% elif tarea.dias_restantes >= 0 %}
+                    <i class="bi bi-exclamation-circle-fill text-danger"></i>
+                    {% else %}
+                    <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                    {% endif %}
+
+                    <div class="campo-label">
+                        Días restantes
+                    </div>
+
+                    <div class="campo-valor">
+
+                        {% if tarea.dias_restantes >= 0 %}
+                        {{ tarea.dias_restantes }} días
+                        {% else %}
+                        {{ tarea.dias_restantes }} días
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <div class="info-item">
+
+                    <i class="bi bi-flag-fill text-primary"></i>
+
+                    <div class="campo-label">
+                        Estado
+                    </div>
+
+                    <div class="campo-valor">
+
+                        {% if tarea.completada %}
+
+                        <span class="badge bg-success estado-badge">
+                            ✅ Completada
+                        </span>
+
+                        {% elif tarea.dias_restantes < 0 %} <span class="badge bg-danger estado-badge">
+                            🚨 Atrasada
+                            </span>
+
+                            {% else %}
+
+                            <span class="badge bg-warning text-dark estado-badge">
+                                ⏳ Pendiente
+                            </span>
+
+                            {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="campo">
+
+                <span class="campo-label">
+                    Descripción
+                </span>
+
+                <div class="descripcion-box">
+
+                    {% if tarea.descripcion %}
+                    {{ tarea.descripcion }}
+                    {% else %}
+                    <span class="text-secondary">
+                        Esta tarea no tiene descripción.
+                    </span>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="d-flex justify-content-between mt-5">
+
+                <a href="{% url 'principal' %}" class="btn btn-outline-secondary btn-volver">
+
+                    <i class="bi bi-arrow-left"></i>
+                    Volver
+
+                </a>
+
+                <div>
+
+                    <a href="" class="btn btn-primary">
+
+                        <i class="bi bi-pencil"></i>
+                        Editar
+
+                    </a>
+
+                    <a href="" class="btn btn-danger">
+
+                        <i class="bi bi-trash"></i>
+                        Eliminar
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

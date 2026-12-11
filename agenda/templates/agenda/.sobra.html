@@ -1,0 +1,224 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- {% extends 'agenda/base.html' %}
+{% block css %}
+<style>
+    .tabla-tareas {
+        background-color: #1e1e1e;
+        color: #e9ecef;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    .tabla-tareas th {
+        background-color: #252526;
+        color: #dcdcdc;
+        border-color: #333;
+        font-weight: 600;
+    }
+
+    .tabla-tareas td {
+        border-color: #333;
+        vertical-align: middle;
+    }
+
+    /* Más de 10 días */
+    .estado-verde {
+        background: rgba(25, 135, 84, .15);
+        border-left: 5px solid #198754;
+    }
+
+    /* Entre 10 y 6 días */
+    .estado-amarillo {
+        background: rgba(255, 193, 7, .12);
+        border-left: 5px solid #ffc107;
+    }
+
+    /* Entre 5 y 0 días */
+    .estado-rojo {
+        background: rgba(220, 53, 69, .12);
+        border-left: 5px solid #dc3545;
+    }
+
+    /* Atrasada */
+    .estado-atrasada {
+        background: rgba(220, 53, 69, .20);
+        border-left: 8px solid #ff4d4f;
+        font-weight: 600;
+        box-shadow: inset 0 0 15px rgba(255, 77, 79, .15);
+    }
+
+    .estado-atrasada td {
+        color: #ffb3b3;
+    }
+
+    /* Completada */
+    .estado-completada {
+        background: rgba(108, 117, 125, .12);
+        color: #9ca3af;
+    }
+
+    .tabla-tareas tr:hover {
+        transform: scale(1.003);
+        transition: .2s;
+    }
+</style>
+{% endblock %}
+{% block contenido %}
+
+
+<div class="container mt-3">
+    <h1>Bienvenido a la agenda</h1>
+    <p>Esta es una aplicación para gestionar tus tareas y recordatorios.</p>
+
+    <h1>Tareas</h1>
+    <table class="table tabla-tareas">
+        <thead>
+            <tr>
+                <th class="text-center border">Estado</th>
+                <th class="text-center border">A qué</th>
+                <th class="text-center border">Tarea</th>
+                <th class="text-center border">Días restantes</th>
+                <th class="text-center border">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for tarea in tareas %}
+
+            {% if not tarea.completada and tarea.dias_restantes > 10 %}
+            <tr class="estado-verde">
+
+                {% elif not tarea.completada and tarea.dias_restantes >= 6 %}
+            <tr class="estado-amarillo">
+
+                {% elif not tarea.completada and tarea.dias_restantes >= 0 %}
+            <tr class="estado-rojo">
+
+                {% elif not tarea.completada and tarea.dias_restantes < 0 %} <tr class="estado-atrasada">
+
+                    {% else %}
+            <tr class="estado-completada">
+                {% endif %}
+
+                <td class="text-center">
+                    <input type="checkbox" name="tarea_{{ tarea.id }}" id="tarea_{{ tarea.id }}">
+                </td>
+
+                <td>{{ tarea.a_que }}</td>
+
+                <td class="text-center">
+                    {% if tarea.dias_restantes < 0 %} <span class="badge bg-danger">
+                        {{ tarea.dias_restantes }}
+                        </span>
+                        {% elif tarea.dias_restantes <= 5 %} <span class="badge bg-warning text-dark">
+                            {{ tarea.dias_restantes }}
+                            </span>
+                            {% else %}
+                            <span class="badge bg-success">
+                                {{ tarea.dias_restantes }}
+                            </span>
+                            {% endif %}
+                </td>
+
+                <td class="text-center">
+                    {{ tarea.dias_restantes }}
+                </td>
+
+                <td class="text-center">
+                    <a href="{% url 'detalle_tarea' tarea.id %}" class="btn btn-sm btn-outline-info">
+                        <i class="bi bi-eye"></i>
+                    </a>
+
+                    <a href="" class="btn btn-sm btn-outline-primary">
+                        <i class="bi bi-pencil"></i>
+                    </a>
+
+                    <a href="" class="btn btn-sm btn-outline-danger">
+                        <i class="bi bi-trash"></i>
+                    </a>
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+    <a href="{% url 'nueva_tarea' %}" class="btn btn-primary">+ Añadir tarea</a>
+
+
+
+</div>
+
+
+
+
+
+
+{% endblock %}
+
+
+{% url 'detalle_tarea' tarea.id %} -->
+<!-- {% url 'editar_tarea' tarea.id %} -->
+<!-- {% url 'eliminar_tarea' tarea.id %}{% for tarea in tareas %}
+            {% if not tarea.completada and tarea.dias_restantes > 8 %}
+            <tr class="border-success border-3">
+                {% elif not tarea.completada and 8 >= tarea.dias_restantes and tarea.dias_restantes > 5 %}
+            <tr class="border-warning border-3">
+                {% elif not tarea.completada and 5 >= tarea.dias_restantes %}
+            <tr class="border-danger border-3">
+                {% else %}
+
+            <tr class="border-3" style="border-color: #6c757d !important;">
+                
+                {% endif %}
+                <td class=""><input type="checkbox" name="tarea_{{tarea.id}}" id="tarea_{{tarea.id}}"></td>
+                <td class="">{{tarea.a_que}}</td>
+                <td class="">{{tarea.nombre}}</td>
+                <td class="text-center ">{{tarea.dias_restantes}}</td>
+                <td class="text-center ">
+                    <a href="{% url 'detalle_tarea' tarea.id %}" class="btn btn-sm btn-outline-info"><i
+                            class="bi bi-eye"></i></a>
+                    <a href="" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                    <a href="" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td>No hay tareas registradas</td>
+            </tr>
+            {% endfor %} -->
