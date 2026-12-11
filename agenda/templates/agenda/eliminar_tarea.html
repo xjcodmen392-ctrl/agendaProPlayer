@@ -1,0 +1,123 @@
+{% extends 'agenda/base.html' %}
+
+{% block css %}
+<style>
+    .eliminar-card {
+        max-width: 700px;
+        margin: auto;
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+    }
+
+    .eliminar-header {
+        background: #3d1117;
+        border-bottom: 1px solid #da3633;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .eliminar-header i {
+        font-size: 4rem;
+        color: #ff7b72;
+    }
+
+    .eliminar-header h1 {
+        color: #f0f6fc;
+        margin-top: 15px;
+    }
+
+    .eliminar-body {
+        padding: 30px;
+        text-align: center;
+    }
+
+    .nombre-tarea {
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        padding: 20px;
+        margin: 25px 0;
+        color: #ff7b72;
+        font-size: 1.2rem;
+        font-weight: 600;
+    }
+
+    .acciones {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 25px;
+    }
+
+    .btn {
+        border-radius: 12px;
+        padding: .8rem 1.5rem;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container my-5">
+
+    <div class="eliminar-card">
+
+        <div class="eliminar-header">
+
+            <i class="bi bi-trash-fill"></i>
+
+            <h1>
+                Eliminar tarea
+            </h1>
+
+        </div>
+
+        <div class="eliminar-body">
+
+            <p class="text-light fs-5">
+                ¿Estás seguro de que quieres eliminar esta tarea?
+            </p>
+
+            <div class="nombre-tarea">
+                {{ tarea.nombre }}
+            </div>
+
+            <p class="text-secondary">
+                Esta acción no se puede deshacer.
+            </p>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                <div class="acciones">
+
+                    <a href="{% url 'principal' %}" class="btn btn-outline-secondary">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit" class="btn btn-danger">
+
+                        <i class="bi bi-trash-fill"></i>
+                        Eliminar definitivamente
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

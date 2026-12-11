@@ -1,0 +1,183 @@
+{% extends 'agenda/base.html' %}
+
+{% block css %}
+<style>
+    .editar-card {
+        max-width: 850px;
+        margin: auto;
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+    }
+
+    .editar-header {
+        background: #0d1117;
+        padding: 30px;
+        border-bottom: 1px solid #30363d;
+    }
+
+    .editar-header h1 {
+        color: #f0f6fc;
+        margin-bottom: .5rem;
+    }
+
+    .editar-header p {
+        color: #8b949e;
+        margin: 0;
+    }
+
+    .editar-body {
+        padding: 30px;
+    }
+
+    .crear-body p,
+    .editar-body p {
+        margin-bottom: 1.5rem;
+    }
+
+    .editar-body label {
+        color: #c9d1d9;
+        font-weight: 600;
+        margin-bottom: .4rem;
+    }
+
+    .form-control {
+        background-color: #0d1117 !important;
+        border: 1px solid #30363d !important;
+        color: #f0f6fc !important;
+        border-radius: 12px !important;
+        padding: .8rem 1rem !important;
+        transition: .25s;
+    }
+
+    .form-control:hover {
+        border-color: #58a6ff !important;
+    }
+
+    .form-control:focus {
+        background-color: #0d1117 !important;
+        color: #f0f6fc !important;
+        border-color: #58a6ff !important;
+        box-shadow: 0 0 0 .25rem rgba(88, 166, 255, .2) !important;
+    }
+
+    .form-control::placeholder {
+        color: #6e7681;
+    }
+
+    textarea.form-control {
+        min-height: 180px;
+        resize: vertical;
+    }
+
+    input[type="date"] {
+        color-scheme: dark;
+    }
+
+    .info-tarea {
+        background: #0d1117;
+        border: 1px solid #30363d;
+        border-radius: 14px;
+        padding: 18px;
+        margin-bottom: 25px;
+        color: #c9d1d9;
+    }
+
+    .info-tarea strong {
+        color: #58a6ff;
+    }
+
+    .acciones {
+        margin-top: 35px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .btn {
+        border-radius: 12px;
+        padding: .7rem 1.2rem;
+        font-weight: 600;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg,
+                #1f6feb,
+                #58a6ff);
+        border: none;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(88, 166, 255, .25);
+    }
+
+    .btn-outline-secondary:hover {
+        background: #30363d;
+    }
+</style>
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container my-5">
+
+    <div class="editar-card">
+
+        <div class="editar-header">
+
+            <h1>
+                <i class="bi bi-pencil-square text-info me-2"></i>
+                Editar tarea
+            </h1>
+
+            <p>
+                Modifica los datos de esta tarea.
+            </p>
+
+        </div>
+
+        <div class="editar-body">
+
+            <div class="info-tarea">
+
+                <strong>Tarea actual:</strong>
+                {{ tarea.nombre }}
+
+            </div>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {{ formulario.as_p }}
+
+                <div class="acciones">
+
+                    <a href="{% url 'principal' %}" class="btn btn-outline-secondary">
+
+                        <i class="bi bi-arrow-left"></i>
+                        Cancelar
+
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+
+                        <i class="bi bi-check-circle"></i>
+                        Guardar cambios
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

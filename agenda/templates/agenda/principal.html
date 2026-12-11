@@ -25,7 +25,6 @@
         border: none;
         padding: 15px;
         font-weight: 600;
-        letter-spacing: .4px;
     }
 
     .tabla-tareas td {
@@ -44,7 +43,7 @@
         transform: translateX(5px);
     }
 
-    /* ESTADOS */
+    /* Estados */
 
     .estado-verde {
         border-left: 6px solid #2ea043;
@@ -64,11 +63,28 @@
     }
 
     .estado-completada {
-        opacity: .6;
-        border-left: 6px solid #8b949e;
+        background: rgba(46, 160, 67, .15);
+        border-left: 8px solid #2ea043;
     }
 
-    /* BADGES */
+    .estado-completada td {
+        color: #8b949e;
+    }
+
+    .nombre-completada {
+        text-decoration: line-through;
+        color: #7ee787;
+        font-weight: 600;
+    }
+
+    /* Badges */
+
+    .badge-custom {
+        padding: .55rem .9rem;
+        border-radius: 999px;
+        font-size: .85rem;
+        font-weight: 600;
+    }
 
     .badge-verde {
         background: rgba(46, 160, 67, .2);
@@ -90,40 +106,177 @@
         color: #ff7b72;
     }
 
-    .badge-custom {
-        padding: .55rem .9rem;
-        border-radius: 999px;
-        font-size: .85rem;
-        font-weight: 600;
+    /* Checkbox */
+
+    .checkbox-tarea {
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+        accent-color: #2ea043;
     }
 
     .btn-accion {
         border-radius: 10px;
+    }
+
+    .acciones-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-accion {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: .2s;
+    }
+
+    .btn-accion:hover {
+        transform: translateY(-2px);
+    }
+
+    /* ============ RESPONSIVE MÓVIL ============ */
+    @media (max-width: 768px) {
+
+        .contenedor-tareas {
+            padding: 15px;
+            border-radius: 14px;
+        }
+
+        .tabla-tareas thead {
+            display: none;
+        }
+
+        .tabla-tareas,
+        .tabla-tareas tbody,
+        .tabla-tareas tr,
+        .tabla-tareas td {
+            display: block;
+            width: 100%;
+        }
+
+        .tabla-tareas tbody tr {
+            background-color: #161b22;
+            border: 1px solid #30363d;
+            border-radius: 14px;
+            margin-bottom: 14px;
+            padding: 12px 14px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, .35);
+            transform: none !important;
+        }
+
+        .tabla-tareas tbody tr:hover {
+            transform: none;
+        }
+
+        .estado-verde { border-left: 6px solid #2ea043 !important; }
+        .estado-amarillo { border-left: 6px solid #d29922 !important; }
+        .estado-rojo { border-left: 6px solid #da3633 !important; }
+        .estado-atrasada { border-left: 8px solid #f85149 !important; background: rgba(248, 81, 73, .08) !important; }
+        .estado-completada { border-left: 8px solid #2ea043 !important; background: rgba(46, 160, 67, .15) !important; }
+
+        .tabla-tareas td {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 4px;
+            border: none;
+            border-bottom: 1px solid #21262d;
+            text-align: right !important;
+        }
+
+        .tabla-tareas td:last-child {
+            border-bottom: none;
+            padding-top: 12px;
+        }
+
+        .tabla-tareas td::before {
+            content: attr(data-label);
+            font-weight: 600;
+            color: #8b949e;
+            text-transform: uppercase;
+            font-size: .72rem;
+            letter-spacing: .05em;
+            text-align: left;
+            margin-right: 12px;
+        }
+
+        .checkbox-tarea {
+            width: 26px;
+            height: 26px;
+        }
+
+        .acciones-container {
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .btn-accion {
+            width: 44px;
+            height: 44px;
+        }
+
+        .d-flex.justify-content-between {
+            flex-direction: column;
+            align-items: stretch !important;
+            gap: 14px;
+        }
+
+        .d-flex.justify-content-between h1 {
+            font-size: 1.6rem;
+        }
+
+        .d-flex.justify-content-between a.btn {
+            width: 100%;
+            padding: 12px;
+        }
+
+        .tabla-tareas td[data-label="Tarea"] {
+            font-size: 1.05rem;
+            font-weight: 500;
+            flex-wrap: wrap;
+        }
+
+        .tabla-tareas td[colspan] {
+            display: block;
+            text-align: center !important;
+        }
+
+        .tabla-tareas td[colspan]::before {
+            content: none;
+        }
     }
 </style>
 {% endblock %}
 
 {% block contenido %}
 
-<div class="container mt-5">
+<div class="container my-5">
 
     <div class="contenedor-tareas">
 
-        <h1 class="text-light mb-2">📋 Agenda</h1>
-
-        <p class="text-secondary mb-4">
-            Gestiona tus tareas y recordatorios.
-        </p>
-
         <div class="d-flex justify-content-between align-items-center mb-4">
 
-            <h3 class="text-light mb-0">
-                Tareas
-            </h3>
+            <div>
+                <h1 class="text-light mb-1">
+                    📋 Agenda
+                </h1>
+
+                <p class="text-secondary mb-0">
+                    Gestiona tus tareas y recordatorios
+                </p>
+            </div>
 
             <a href="{% url 'nueva_tarea' %}" class="btn btn-success">
+
                 <i class="bi bi-plus-lg"></i>
-                Añadir tarea
+                Nueva tarea
+
             </a>
 
         </div>
@@ -132,9 +285,10 @@
 
             <thead>
                 <tr>
-                    <th class="text-center">Estado</th>
+                    <th class="text-center">✓</th>
                     <th>A qué</th>
                     <th>Tarea</th>
+                    <th class="text-center">Estado</th>
                     <th class="text-center">Días</th>
                     <th class="text-center">Acciones</th>
                 </tr>
@@ -161,41 +315,79 @@
 
                     {% endif %}
 
-                    <td class="text-center">
+                    <td class="text-center" data-label="✓">
+
+                        <form method="post" action="{% url 'completar_tarea' tarea.id %}">
+
+                            {% csrf_token %}
+
+                            <input
+                                type="checkbox"
+                                class="checkbox-tarea"
+                                onchange="this.form.submit()"
+                                {% if tarea.completada %} checked {% endif %}
+                            >
+
+                        </form>
+
+                    </td>
+
+                    <td data-label="A qué">
+                        {{ tarea.a_que }}
+                    </td>
+
+                    <td data-label="Tarea">
+
+                        {% if tarea.completada %}
+
+                        <span class="nombre-completada">
+                            <i class="bi bi-check2-circle"></i>
+                            {{ tarea.nombre }}
+                        </span>
+
+                        {% else %}
+
+                        {{ tarea.nombre }}
+
+                        {% endif %}
+
+                        {% if tarea.dias_restantes < 0 and not tarea.completada %}
+                        <span class="badge bg-danger ms-2">
+                            Atrasada
+                        </span>
+                        {% endif %}
+
+                    </td>
+
+                    <td class="text-center" data-label="Estado">
 
                         {% if tarea.completada %}
 
                         <i class="bi bi-check-circle-fill text-success fs-4"></i>
 
-                        {% elif tarea.dias_restantes < 0 %} <i class="bi bi-exclamation-triangle-fill text-danger fs-4">
-                            </i>
+                        {% elif tarea.dias_restantes < 0 %}
+                        <i class="bi bi-exclamation-triangle-fill text-danger fs-4"></i>
 
-                            {% else %}
+                        {% elif tarea.dias_restantes <= 5 %}
+                        <i class="bi bi-clock-fill text-danger fs-4"></i>
 
-                            <i class="bi bi-clock-fill text-warning fs-4"></i>
+                        {% else %}
 
-                            {% endif %}
+                        <i class="bi bi-clock-fill text-warning fs-4"></i>
 
-                    </td>
-
-                    <td>
-                        {{ tarea.a_que }}
-                    </td>
-
-                    <td>
-
-                        {{ tarea.nombre }}
-
-                        {% if tarea.dias_restantes < 0 and not tarea.completada %} <span class="badge bg-danger ms-2">
-                            Atrasada
-                            </span>
-                            {% endif %}
+                        {% endif %}
 
                     </td>
 
-                    <td class="text-center">
+                    <td class="text-center" data-label="Días">
 
-                        {% if tarea.dias_restantes > 10 %}
+                        {% if tarea.completada %}
+
+                        <span class="badge badge-custom badge-verde">
+                            Completada
+                        </span>
+
+                        {% elif tarea.dias_restantes > 10 %}
 
                         <span class="badge badge-custom badge-verde">
                             {{ tarea.dias_restantes }} días
@@ -223,19 +415,35 @@
 
                     </td>
 
-                    <td class="text-center">
+                    <td data-label="Acciones">
 
-                        <a href="{% url 'detalle_tarea' tarea.id %}" class="btn btn-sm btn-outline-info btn-accion">
-                            <i class="bi bi-eye"></i>
-                        </a>
+                        <div class="acciones-container">
 
-                        <a href="" class="btn btn-sm btn-outline-primary btn-accion">
-                            <i class="bi bi-pencil"></i>
-                        </a>
+                            <a href="{% url 'detalle_tarea' tarea.id %}"
+                               class="btn btn-outline-info btn-accion"
+                               title="Ver detalles">
 
-                        <a href="" class="btn btn-sm btn-outline-danger btn-accion">
-                            <i class="bi bi-trash"></i>
-                        </a>
+                                <i class="bi bi-eye"></i>
+
+                            </a>
+
+                            <a href="{% url 'editar_tarea' tarea.id %}"
+                               class="btn btn-outline-primary btn-accion"
+                               title="Editar">
+
+                                <i class="bi bi-pencil"></i>
+
+                            </a>
+
+                            <a href="{% url 'eliminar_tarea' tarea.id %}"
+                               class="btn btn-outline-danger btn-accion"
+                               title="Eliminar">
+
+                                <i class="bi bi-trash"></i>
+
+                            </a>
+
+                        </div>
 
                     </td>
 
@@ -244,7 +452,7 @@
                 {% empty %}
 
                 <tr>
-                    <td colspan="5" class="text-center text-secondary py-4">
+                    <td colspan="6" class="text-center py-5 text-secondary">
                         No hay tareas registradas.
                     </td>
                 </tr>

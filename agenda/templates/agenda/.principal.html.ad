@@ -1,0 +1,357 @@
+{% extends 'agenda/base.html' %}
+
+{% block css %}
+<style>
+    .contenedor-tareas {
+        background-color: #0d1117;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, .25);
+    }
+
+    .tabla-tareas {
+        background-color: #161b22;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #30363d;
+    }
+
+    .tabla-tareas thead {
+        background-color: #0d1117;
+    }
+
+    .tabla-tareas th {
+        color: #f0f6fc;
+        border: none;
+        padding: 15px;
+        font-weight: 600;
+    }
+
+    .tabla-tareas td {
+        color: #c9d1d9;
+        padding: 14px;
+        border-color: #21262d;
+        vertical-align: middle;
+    }
+
+    .tabla-tareas tbody tr {
+        transition: all .25s ease;
+    }
+
+    .tabla-tareas tbody tr:hover {
+        background-color: #21262d;
+        transform: translateX(5px);
+    }
+
+    /* Estados */
+
+    .estado-verde {
+        border-left: 6px solid #2ea043;
+    }
+
+    .estado-amarillo {
+        border-left: 6px solid #d29922;
+    }
+
+    .estado-rojo {
+        border-left: 6px solid #da3633;
+    }
+
+    .estado-atrasada {
+        border-left: 8px solid #f85149;
+        background: rgba(248, 81, 73, .08);
+    }
+
+    .estado-completada {
+        background: rgba(46, 160, 67, .15);
+        border-left: 8px solid #2ea043;
+    }
+
+    .estado-completada td {
+        color: #8b949e;
+    }
+
+    .nombre-completada {
+        text-decoration: line-through;
+        color: #7ee787;
+        font-weight: 600;
+    }
+
+    /* Badges */
+
+    .badge-custom {
+        padding: .55rem .9rem;
+        border-radius: 999px;
+        font-size: .85rem;
+        font-weight: 600;
+    }
+
+    .badge-verde {
+        background: rgba(46, 160, 67, .2);
+        color: #3fb950;
+    }
+
+    .badge-amarillo {
+        background: rgba(210, 153, 34, .2);
+        color: #e3b341;
+    }
+
+    .badge-rojo {
+        background: rgba(218, 54, 51, .2);
+        color: #ff7b72;
+    }
+
+    .badge-atrasada {
+        background: rgba(248, 81, 73, .25);
+        color: #ff7b72;
+    }
+
+    /* Checkbox */
+
+    .checkbox-tarea {
+        width: 22px;
+        height: 22px;
+        cursor: pointer;
+        accent-color: #2ea043;
+    }
+
+    .btn-accion {
+        border-radius: 10px;
+    }
+
+    .acciones-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-accion{
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: .2s;
+}
+
+.btn-accion:hover{
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container my-5">
+
+    <div class="contenedor-tareas">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <div>
+                <h1 class="text-light mb-1">
+                    📋 Agenda
+                </h1>
+
+                <p class="text-secondary mb-0">
+                    Gestiona tus tareas y recordatorios
+                </p>
+            </div>
+
+            <a href="{% url 'nueva_tarea' %}" class="btn btn-success">
+
+                <i class="bi bi-plus-lg"></i>
+                Nueva tarea
+
+            </a>
+
+        </div>
+
+        <table class="table tabla-tareas">
+
+            <thead>
+                <tr>
+                    <th class="text-center">✓</th>
+                    <th>A qué</th>
+                    <th>Tarea</th>
+                    <th class="text-center">Estado</th>
+                    <th class="text-center">Días</th>
+                    <th class="text-center">Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for tarea in tareas %}
+
+                {% if tarea.completada %}
+                <tr class="estado-completada">
+
+                    {% elif tarea.dias_restantes > 10 %}
+                <tr class="estado-verde">
+
+                    {% elif tarea.dias_restantes >= 6 %}
+                <tr class="estado-amarillo">
+
+                    {% elif tarea.dias_restantes >= 0 %}
+                <tr class="estado-rojo">
+
+                    {% else %}
+                <tr class="estado-atrasada">
+
+                    {% endif %}
+
+                    <td class="text-center">
+
+                        <form method="post" action="{% url 'completar_tarea' tarea.id %}">
+
+                            {% csrf_token %}
+
+                            <input
+    type="checkbox"
+    class="checkbox-tarea"
+    onchange="this.form.submit()"
+    {% if tarea.completada %} checked {% endif %}
+>
+
+                        </form>
+
+                    </td>
+
+                    <td>
+                        {{ tarea.a_que }}
+                    </td>
+
+                    <td>
+
+                        {% if tarea.completada %}
+
+                        <span class="nombre-completada">
+                            <i class="bi bi-check2-circle"></i>
+                            {{ tarea.nombre }}
+                        </span>
+
+                        {% else %}
+
+                        {{ tarea.nombre }}
+
+                        {% endif %}
+
+                        {% if tarea.dias_restantes < 0 and not tarea.completada %} <span class="badge bg-danger ms-2">
+                            Atrasada
+                            </span>
+                            {% endif %}
+
+                    </td>
+
+                    <td class="text-center">
+
+                        {% if tarea.completada %}
+
+                        <i class="bi bi-check-circle-fill text-success fs-4"></i>
+
+                        {% elif tarea.dias_restantes < 0 %} <i class="bi bi-exclamation-triangle-fill text-danger fs-4">
+                            </i>
+
+                            {% elif tarea.dias_restantes <= 5 %} <i class="bi bi-clock-fill text-danger fs-4"></i>
+
+                                {% else %}
+
+                                <i class="bi bi-clock-fill text-warning fs-4"></i>
+
+                                {% endif %}
+
+                    </td>
+
+                    <td class="text-center">
+
+                        {% if tarea.completada %}
+
+                        <span class="badge badge-custom badge-verde">
+                            Completada
+                        </span>
+
+                        {% elif tarea.dias_restantes > 10 %}
+
+                        <span class="badge badge-custom badge-verde">
+                            {{ tarea.dias_restantes }} días
+                        </span>
+
+                        {% elif tarea.dias_restantes >= 6 %}
+
+                        <span class="badge badge-custom badge-amarillo">
+                            {{ tarea.dias_restantes }} días
+                        </span>
+
+                        {% elif tarea.dias_restantes >= 0 %}
+
+                        <span class="badge badge-custom badge-rojo">
+                            {{ tarea.dias_restantes }} días
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge badge-custom badge-atrasada">
+                            {{ tarea.dias_restantes }} días
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+    <div class="acciones-container">
+
+        <a href="{% url 'detalle_tarea' tarea.id %}"
+           class="btn btn-outline-info btn-accion"
+           title="Ver detalles">
+
+            <i class="bi bi-eye"></i>
+
+        </a>
+
+        <a href="{% url 'editar_tarea' tarea.id %}"
+           class="btn btn-outline-primary btn-accion"
+           title="Editar">
+
+            <i class="bi bi-pencil"></i>
+
+        </a>
+
+        <a href="{% url 'eliminar_tarea' tarea.id %}"
+           class="btn btn-outline-danger btn-accion"
+           title="Eliminar">
+
+            <i class="bi bi-trash"></i>
+
+        </a>
+
+    </div>
+
+</td>
+
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6" class="text-center py-5 text-secondary">
+                        No hay tareas registradas.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

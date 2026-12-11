@@ -211,14 +211,14 @@
 
                 <div>
 
-                    <a href="" class="btn btn-primary">
+                    <a href="{% url 'editar_tarea' tarea.id %}" class="btn btn-primary">
 
                         <i class="bi bi-pencil"></i>
                         Editar
 
                     </a>
 
-                    <a href="" class="btn btn-danger">
+                    <a href="{% url 'eliminar_tarea' tarea.id %}" class="btn btn-danger">
 
                         <i class="bi bi-trash"></i>
                         Eliminar
